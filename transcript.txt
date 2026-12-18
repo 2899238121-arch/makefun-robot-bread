@@ -1,0 +1,32 @@
+Build transcript -- make.fun bounty "One Image: A Friendly Robot Trying to Bake Bread"
+Date: 2026-12-18 (Asia/Shanghai)
+
+Goal
+----
+Produce a 1024x1024 PNG (<= 5 MB) of a friendly robot trying to bake bread,
+drawn entirely by program code. No image-generation model, no external image
+service, no embedded image assets.
+
+Approach
+--------
+- Wrote main.py using only the Python standard library.
+- Implemented a small supersampling rasterizer (2x) with alpha blending and
+  primitives: rectangles, rounded rectangles, ellipses, rings/arcs, thick
+  lines, polygons, vertical gradients and radial glows.
+- Composed the scene procedurally: warm kitchen background with wall tiles,
+  a sunny window, shelves with jars, bunting, a wooden counter with loaves,
+  a rolling pin, a flour sack and wheat; the robot wears a chef hat and an
+  orange apron and holds a tray with a steaming loaf.
+- Downsampled 2048x2048 -> 1024x1024 for anti-aliasing and encoded the PNG
+  by hand with zlib + struct (8-bit RGB).
+
+Build log
+---------
+$ python3 main.py
+wrote output/entry.png, /output/entry.png (75708 bytes, 1024x1024)
+
+Verification
+------------
+- output/entry.png opens as PNG, size 1024x1024, 75,708 bytes (< 5 MB).
+- No third-party dependencies; runs on a stock Python 3.
+- Repository contains main.py, README.md, LICENSE (MIT) and this transcript.
